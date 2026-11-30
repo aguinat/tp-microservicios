@@ -1,0 +1,5 @@
+# Configuracion comun a TODOS los servicios
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

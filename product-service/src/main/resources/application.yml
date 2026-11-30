@@ -1,0 +1,7 @@
+# Lo unico local: el nombre (define que .yml pide al Config Server) y donde esta el Config Server.
+# Sin "optional:" => si el Config Server esta apagado, el servicio NO arranca (y el error lo dice).
+spring:
+  application:
+    name: product-service
+  config:
+    import: "configserver:http://localhost:8888"

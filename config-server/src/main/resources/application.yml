@@ -1,0 +1,13 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/aguinat/tp-microservicios
+          default-label: main          # la rama tiene que existir (main vs master)
+          search-paths: config-repo    # carpeta del repo donde viven los .yml
