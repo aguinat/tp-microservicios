@@ -9,5 +9,5 @@ spring:
       server:
         git:
           uri: https://github.com/aguinat/tp-microservicios
-          default-label: main          # la rama tiene que existir (main vs master)
-          search-paths: config-repo    # carpeta del repo donde viven los .yml
+          default-label: main
+          search-paths: config-repo
