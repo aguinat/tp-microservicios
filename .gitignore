@@ -3,3 +3,5 @@ target/
 *.iml
 .vscode/
 .DS_Store
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
