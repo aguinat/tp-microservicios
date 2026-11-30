@@ -11,7 +11,6 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Id del cliente en customer-service (no hay FK: son bases distintas). */
     private Long customerId;
 
     @Enumerated(EnumType.STRING)

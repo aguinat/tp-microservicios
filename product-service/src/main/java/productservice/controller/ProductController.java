@@ -29,7 +29,6 @@ public class ProductController {
         return service.findAll();
     }
 
-    // Este es el endpoint que consume Feign desde customer-service
     @GetMapping("/customer/{customerId}")
     public List<ProductResponseDTO> findByCustomer(@PathVariable Long customerId) {
         return service.findByCustomerId(customerId);

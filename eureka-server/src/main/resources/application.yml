@@ -7,7 +7,7 @@ spring:
 
 eureka:
   client:
-    register-with-eureka: false   # el server no se registra a si mismo
-    fetch-registry: false         # ni descarga el registro
+    register-with-eureka: false
+    fetch-registry: false
   instance:
     hostname: localhost
