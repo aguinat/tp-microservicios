@@ -63,8 +63,12 @@ Se debe esperar a que cada servicio muestre `Started ...Application` antes de le
 | POST | `/customers` | Registra un cliente | 201, 400, 409 |
 | GET | `/customers` | Lista todos los clientes | 200 |
 | GET | `/customers/{id}` | Consulta un cliente | 200, 404 |
-| PUT | `/customers/{id}` | Actualiza un cliente | 200, 400, 404 |
-| GET | `/customers/{id}/products` | Productos del cliente, vía Feign | 200, 404, 503 |
+| PUT | `/customers/{id}` | Actualiza un cliente | 200, 400, 404, 409 |
+| GET | `/customers/{id}/products` | Productos del cliente, vía Feign | 200, 404, 502, 503 |
+
+El documento es único: registrar un cliente con un documento ya existente, o actualizar uno asignándole el documento de otro, devuelve `409 Conflict`.
+
+En la consulta de productos, los errores de integración se distinguen según la causa: `503` cuando `product-service` está caído, inalcanzable o responde con un error propio, y `502` cuando rechaza la petición por un desajuste entre ambos servicios.
 
 **Registrar un cliente**
 

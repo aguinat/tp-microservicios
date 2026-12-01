@@ -1,5 +1,6 @@
 package customerservice.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -19,9 +20,22 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, ex.getMessage());
     }
 
-    @ExceptionHandler(ProductServiceException.class)
-    public ResponseEntity<ErrorResponse> handleProductService(ProductServiceException ex) {
+    /** product-service caido, inalcanzable o con un error propio: fallo transitorio. */
+    @ExceptionHandler(ProductServiceUnavailableException.class)
+    public ResponseEntity<ErrorResponse> handleProductUnavailable(ProductServiceUnavailableException ex) {
         return build(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+    }
+
+    /** product-service rechazo nuestra peticion (4xx): defecto de integracion, no del cliente. */
+    @ExceptionHandler(ProductServiceIntegrationException.class)
+    public ResponseEntity<ErrorResponse> handleProductIntegration(ProductServiceIntegrationException ex) {
+        return build(HttpStatus.BAD_GATEWAY, ex.getMessage());
+    }
+
+    /** Red de seguridad ante cualquier violacion de unicidad que no se haya contemplado. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
+        return build(HttpStatus.CONFLICT, "La operacion viola una restriccion de unicidad de los datos");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
