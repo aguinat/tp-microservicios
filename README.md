@@ -2,6 +2,8 @@
 
 Ecosistema de cuatro aplicaciones Spring Boot independientes: dos microservicios de negocio que se comunican mediante Feign Client, un registro de servicios con Eureka y un servidor de configuración centralizada que lee sus propiedades desde un repositorio remoto en GitHub.
 
+**Repositorio:** https://github.com/aguinat/tp-microservicios
+
 ## Arquitectura
 
 | Proyecto | Rol | Puerto | URL |
