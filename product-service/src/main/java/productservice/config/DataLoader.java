@@ -1,5 +1,6 @@
 package productservice.config;
 
+import org.jspecify.annotations.NonNull;
 import productservice.entity.Product;
 import productservice.entity.ProductType;
 import productservice.repository.ProductRepository;
@@ -8,7 +9,6 @@ import java.util.List;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-/** Carga productos de ejemplo (la base H2 esta en memoria y arranca vacia). */
 @Component
 public class DataLoader implements CommandLineRunner {
 
@@ -19,11 +19,10 @@ public class DataLoader implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
-        if (repository.count() > 0) {
-            return;
-        }
-        // customerId 1, 2 y 3 coinciden con los clientes que carga customer-service
+    public void run(String ... args) {
+        // Datos de ejemplo. Los customerId 1, 2 y 3 se corresponden con los clientes
+        // que carga customer-service: no hay FK entre servicios (cada uno tiene su propia base),
+        // asi que la correspondencia se mantiene en forma manual.
         repository.saveAll(List.of(
                 new Product(1L, ProductType.ACCOUNT, "Caja de ahorro", new BigDecimal("152300.50")),
                 new Product(1L, ProductType.CARD, "Visa Gold", new BigDecimal("500000.00")),

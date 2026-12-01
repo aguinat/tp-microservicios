@@ -18,7 +18,6 @@ public class Customer {
 
     private String email;
 
-    /** Dinero: BigDecimal, nunca double. */
     private BigDecimal balance;
 
     public Customer() {

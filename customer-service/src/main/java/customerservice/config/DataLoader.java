@@ -7,7 +7,7 @@ import java.util.List;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-/** Carga clientes de ejemplo (la base H2 esta en memoria y arranca vacia). */
+/** Carga clientes de ejemplo. */
 @Component
 public class DataLoader implements CommandLineRunner {
 

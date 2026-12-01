@@ -12,7 +12,7 @@ public interface CustomerMapper {
 
     CustomerResponseDTO toResponse(Customer customer);
 
-    @Mapping(target = "id", ignore = true)   // el id lo genera la base
+    @Mapping(target = "id", ignore = true)
     Customer toEntity(CustomerRequestDTO dto);
 
     @Mapping(target = "id", ignore = true)
